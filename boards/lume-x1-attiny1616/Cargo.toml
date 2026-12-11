@@ -1,0 +1,61 @@
+[workspace]
+
+[package]
+name = "lume-x1-attiny1616"
+version = "0.2.5"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+authors = ["David Orman"]
+repository = "https://github.com/ormandj/ember-fw"
+publish = false
+description = "Ember board crate for Loneoceans Lume-X1 40W boost driver (ATtiny1616, HWID 1001)"
+
+[lib]
+name = "lume_x1_attiny1616"
+path = "src/lib.rs"
+
+[[bin]]
+name = "lume-x1-attiny1616"
+path = "src/main.rs"
+
+[features]
+default = []
+# Opt-in USB-C OTG powerbank host mode (PA4). Off by default: Lume-X1 ATtiny1616 lacks VBUS sensing
+# and dynamic USB-C Rp/DRP CC negotiation, so accidental activation risks charger collisions.
+otg = []
+# Bench bring-up profile: caps level to top of Path 2 V055 (V250 prohibited), ignores NVRAM,
+# starts at level 4 (moonlight), 35C/45C thermal limits (floor 4), OTG/NVRAM disabled, aux-only blinky.
+safe-bringup = []
+
+[dependencies]
+ember-hal = { path = "../../crates/ember-hal" }
+
+[target.'cfg(target_arch = "avr")'.dependencies]
+ember-core = { path = "../../crates/ember-core" }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+nursery = { level = "deny", priority = -1 }
+missing_safety_doc = "deny"
+undocumented_unsafe_blocks = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = true

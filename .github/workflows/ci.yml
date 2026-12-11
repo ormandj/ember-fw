@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    name: Format, Clippy, Tests, and AVR Builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain from rust-toolchain.toml
+        uses: dtolnay/rust-toolchain@master
+
+      - name: Check formatting (workspace + board)
+        run: |
+          cargo fmt --check
+          cargo fmt --manifest-path boards/lume-x1-attiny1616/Cargo.toml --check
+
+      - name: Run strict Clippy lints (workspace + board)
+        run: |
+          cargo clippy --all-targets
+          cargo clippy --manifest-path boards/lume-x1-attiny1616/Cargo.toml --all-targets
+
+      - name: Run host unit & integration tests (workspace + board)
+        run: |
+          cargo test
+          cargo test --manifest-path boards/lume-x1-attiny1616/Cargo.toml
+
+      - name: Build & verify AVR release images (safe-bringup + full)
+        run: |
+          cargo run -p ember-cli -- build --safe-bringup
+          cargo run -p ember-cli -- build

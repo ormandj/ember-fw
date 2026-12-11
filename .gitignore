@@ -1,0 +1,7 @@
+/target
+boards/*/target
+boards/*/target-*
+*.hex
+*.elf
+*.bin
+.DS_Store

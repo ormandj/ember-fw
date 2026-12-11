@@ -1,0 +1,16 @@
+[package]
+name = "ember-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+description = "Independent no_std core UI, gesture decoder, and safety engine for Ember firmware"
+
+[dependencies]
+ember-hal = { workspace = true }
+
+[lints]
+workspace = true

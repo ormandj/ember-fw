@@ -1,0 +1,21 @@
+[package]
+name = "ember-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+description = "Build, ELF verification, interactive simulator, and UPDI flash helper for Ember firmware"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.29"
+ember-core = { workspace = true }
+ember-hal = { workspace = true }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+serial2 = "0.2"
+
+[lints]
+workspace = true
